@@ -587,7 +587,7 @@ export default function App() {
 
           {/* Desktop Navigation Tabs */}
           {!PLATFORM_CONFIG.preferBottomNavOnDesktop && (
-            <nav className="hidden md:flex items-center gap-1 glass-pill p-1 rounded-full">
+            <nav className="hidden lg:flex items-center gap-1 glass-pill p-1 rounded-full">
               {navItems.map((n) => {
                 const Icon = n.icon;
                 const active = activeTab === n.id;
@@ -675,24 +675,24 @@ export default function App() {
       </header>
 
       {/* MAIN CONTENT CONTAINER */}
-      <main className="max-w-6xl mx-auto px-3 sm:px-5 pt-5 space-y-6">
+      <main className="max-w-6xl mx-auto px-3 sm:px-5 pt-6 sm:pt-8 space-y-6 sm:space-y-7">
         {/* ================= TAB 1: HOME ================= */}
         {activeTab === 'home' && (
           <div className="space-y-6 animate-enter">
             {/* Hero Glass Card */}
-            <section className="glass-card rounded-3xl overflow-hidden relative">
+            <section className="glass-card hero-card rounded-3xl overflow-hidden relative">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none opacity-80" />
-              <div className="relative z-10 p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-7 space-y-3">
-                  <div className="inline-flex items-center gap-2 glass-pill px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase text-amber-300">
+              <div className="hero-content relative z-10 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                <div className="hero-copy lg:col-span-7 space-y-4">
+                  <div className="hero-kicker inline-flex items-center gap-2 glass-pill px-3 py-1.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-amber-300">
                     {trip.kicker}
                   </div>
-                  <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight">{trip.title}</h1>
-                  <p className="text-sm sm:text-base font-bold text-teal-200">{trip.route}</p>
-                  <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed">{trip.meta}</p>
+                  <h1 className="hero-title font-black text-white">{trip.title}</h1>
+                  <p className="hero-route text-sm sm:text-base font-bold text-teal-200">{trip.route}</p>
+                  <p className="max-w-2xl text-xs sm:text-sm text-slate-300 leading-relaxed">{trip.meta}</p>
 
                   {/* Countdown */}
-                  <div className="inline-flex flex-wrap items-center gap-2 glass-pill rounded-2xl p-2.5 pt-2">
+                  <div className="hero-countdown inline-flex flex-wrap items-center glass-pill rounded-2xl">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 px-1.5">Departure</span>
                     {[
                       { v: countdown.d, l: 'Days' },
@@ -700,7 +700,7 @@ export default function App() {
                       { v: countdown.m, l: 'Min' },
                       { v: countdown.s, l: 'Sec' }
                     ].map((c) => (
-                      <div key={c.l} className="bg-slate-950/45 border border-white/15 rounded-xl px-2.5 py-1 text-center min-w-[48px]">
+                      <div key={c.l} className="hero-countdown-cell border rounded-xl text-center">
                         <div className="text-base font-extrabold text-white leading-none">{c.v}</div>
                         <div className="text-[9px] text-teal-200 uppercase mt-0.5">{c.l}</div>
                       </div>
@@ -717,9 +717,9 @@ export default function App() {
                   ) : (
                     <div className="grid grid-cols-2 gap-2.5">
                       {(trip.highlights || []).map((h, i) => (
-                        <div key={i} className="glass-pill rounded-2xl p-3.5">
+                        <div key={i} className="hero-highlight glass-pill rounded-2xl p-4">
                           <div className="text-[10px] font-bold uppercase tracking-wider text-teal-300">{h.label}</div>
-                          <div className="text-lg font-extrabold text-white mt-0.5">{h.main}</div>
+                          <div className="text-xl font-extrabold text-white mt-1">{h.main}</div>
                           <div className="text-[11px] text-slate-300">{h.sub}</div>
                         </div>
                       ))}
@@ -852,14 +852,14 @@ export default function App() {
                     </div>
                   ))}
                 </div>
-                <form onSubmit={addFriend} className="flex gap-2">
-                  <input value={newFriendName} onChange={(e) => setNewFriendName(e.target.value)} placeholder="Add friend name..." className="glass-input rounded-xl px-3 py-2 text-xs flex-1" />
-                  <select value={newFriendStatus} onChange={(e) => setNewFriendStatus(e.target.value)} className="glass-input rounded-xl px-2.5 py-2 text-xs">
+                <form onSubmit={addFriend} className="flex flex-wrap sm:flex-nowrap gap-2">
+                  <input value={newFriendName} onChange={(e) => setNewFriendName(e.target.value)} placeholder="Add friend name..." className="glass-input min-w-0 rounded-xl px-3 py-2 text-xs flex-1" />
+                  <select value={newFriendStatus} onChange={(e) => setNewFriendStatus(e.target.value)} className="glass-input shrink-0 rounded-xl px-2.5 py-2 text-xs">
                     <option value="Confirmed" className="bg-slate-900">Confirmed</option>
                     <option value="Maybe" className="bg-slate-900">Maybe</option>
                     <option value="Pending" className="bg-slate-900">Pending</option>
                   </select>
-                  <button type="submit" className="px-3.5 py-2 rounded-xl bg-teal-400 text-slate-950 font-extrabold text-xs">
+                  <button type="submit" className="shrink-0 px-3.5 py-2 rounded-xl bg-teal-400 text-slate-950 font-extrabold text-xs">
                     <Plus className="w-4 h-4" />
                   </button>
                 </form>
