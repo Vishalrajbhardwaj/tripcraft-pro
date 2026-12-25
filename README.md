@@ -13,9 +13,10 @@ Premium **Glassmorphism** animated group trip planner built with React 18, Vite,
 - **Live "Now / Next Up" Mode + Printable Settlement Report:** Highlights current/next activity and exports a standalone printable HTML report.
 
 ## Deploy Live on GitHub Pages (2 Minutes)
-1. Create a new GitHub repository and push all files in this folder to the `main` branch.
-2. Open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-3. Wait ~1 minute—your live Glassmorphism Web App URL (`https://<username>.github.io/<repo>/`) is ready!
+1. Push the project to the repository's `main` branch.
+2. In the repository, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+3. Open the **Actions** tab and wait for **Deploy TripCraft Pro to GitHub Pages** to finish successfully.
+4. The live app URL is `https://vishalrajbhardwaj.github.io/tripcraft-pro/`.
 
 ## Local Development
 ```bash
